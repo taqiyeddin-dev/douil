@@ -1,0 +1,21 @@
+[package]
+name = "douil"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+authors = ["Taqiyeddin Maatlia"]
+description = "Deterministic, stateless prioritization and re-ranking with explainable dynamic rules"
+homepage = "https://douil.com"
+publish = false
+
+[workspace]
+exclude = ["spike"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

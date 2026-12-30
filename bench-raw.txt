@@ -1,0 +1,26 @@
+# douil bench raw output
+os=linux arch=x86_64
+RESULT n=10000 tier=simple path=columnar explain=false k=20 median_ms=0.146
+RESULT n=10000 tier=simple path=columnar explain=true k=20 median_ms=0.134
+RESULT n=10000 tier=full path=columnar explain=false k=20 median_ms=0.305
+RESULT n=10000 tier=full path=columnar explain=true k=20 median_ms=0.334
+RESULT n=10000 tier=full path=columnar explain=false k=100 median_ms=0.366
+RESULT n=10000 tier=full path=columnar explain=false k=20 fast_math=true median_ms=0.288
+RESULT n=10000 tier=full path=row-adapter explain=false k=20 median_ms=0.927
+RESULT n=10000 tier=wide path=columnar explain=false k=20 median_ms=0.425
+RESULT n=100000 tier=simple path=columnar explain=false k=20 median_ms=1.217
+RESULT n=100000 tier=simple path=columnar explain=true k=20 median_ms=1.299
+RESULT n=100000 tier=full path=columnar explain=false k=20 median_ms=3.536
+RESULT n=100000 tier=full path=columnar explain=true k=20 median_ms=3.066
+RESULT n=100000 tier=full path=columnar explain=false k=100 median_ms=3.840
+RESULT n=100000 tier=full path=columnar explain=false k=20 fast_math=true median_ms=3.260
+RESULT n=100000 tier=full path=row-adapter explain=false k=20 median_ms=9.113
+RESULT n=100000 tier=wide path=columnar explain=false k=20 median_ms=5.041
+RESULT n=1000000 tier=simple path=columnar explain=false k=20 median_ms=16.486
+RESULT n=1000000 tier=simple path=columnar explain=true k=20 median_ms=15.395
+RESULT n=1000000 tier=full path=columnar explain=false k=20 median_ms=36.876
+RESULT n=1000000 tier=full path=columnar explain=true k=20 median_ms=33.412
+RESULT n=1000000 tier=full path=columnar explain=false k=100 median_ms=37.444
+RESULT n=1000000 tier=full path=columnar explain=false k=20 fast_math=true median_ms=38.183
+RESULT n=1000000 tier=wide path=columnar explain=false k=20 median_ms=55.840
+# done
