@@ -1,5 +1,9 @@
 # douil
 
+[![CI](https://github.com/taqiyeddin-dev/douil/actions/workflows/ci.yml/badge.svg)](https://github.com/taqiyeddin-dev/douil/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/douil.svg)](https://crates.io/crates/douil)
+[![docs.rs](https://docs.rs/douil/badge.svg)](https://docs.rs/douil)
+
 **Do ranking well.** A deterministic, stateless prioritization and
 re-ranking layer in Rust: it receives a set of candidates from any
 existing source, applies dynamic rules to them in memory, returns
