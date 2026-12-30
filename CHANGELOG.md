@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Landing page on GitHub Pages; crate homepage now points there
+  until douil.com DNS is configured.
+
 ## v0.1.0 — 2026-12-30
 
 Initial core implementation, built to the approved definition and
