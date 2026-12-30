@@ -6,110 +6,320 @@
 <title>douil — do ranking well</title>
 <meta name="description" content="Deterministic, stateless prioritization and re-ranking in Rust, with explainable dynamic rules.">
 <style>
-  :root { color-scheme: light dark; --fg:#1a1a1a; --bg:#ffffff; --muted:#5a5a5a; --accent:#0b5fff; --code:#f4f4f5; --border:#e2e2e6; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#ececec; --bg:#111113; --muted:#a1a1aa; --accent:#6ea8ff; --code:#1c1c1f; --border:#2c2c30; } }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); line-height:1.6; }
-  main { max-width: 760px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  h1 { font-size: 3rem; margin: 0; letter-spacing: -0.02em; }
-  .tagline { font-size: 1.35rem; color: var(--muted); margin: 0.25rem 0 1.5rem; }
-  .links { display:flex; flex-wrap:wrap; gap:0.6rem; margin:1.5rem 0 2rem; }
-  .links a { padding:0.5rem 1rem; border:1px solid var(--border); border-radius:999px; color:var(--fg); text-decoration:none; font-weight:600; }
-  .links a.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-  pre { background:var(--code); border:1px solid var(--border); border-radius:10px; padding:1rem; overflow-x:auto; font-size:0.88rem; line-height:1.5; }
-  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  h2 { margin-top:2.5rem; font-size:1.3rem; }
-  ul { padding-left:1.2rem; }
-  .muted { color:var(--muted); }
-  footer { margin-top:3.5rem; padding-top:1.25rem; border-top:1px solid var(--border); color:var(--muted); font-size:0.92rem; }
-  a { color: var(--accent); }
+  :root{
+    --bg:#0a0e14; --bg2:#0f141d; --panel:#121926; --panel2:#161f30;
+    --fg:#e8edf5; --muted:#93a1b5; --line:#22304a;
+    --accent:#4f8cff; --accent2:#22c7a9; --amber:#f5b544; --rose:#f26d8d;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);
+    background:rgba(10,14,20,.82);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:2rem;height:64px}
+  .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.02em;color:var(--fg)}
+  .logo span{color:var(--accent2)}
+  .nav-links{margin-left:auto;display:flex;gap:1.6rem;align-items:center;font-size:.95rem}
+  .nav-links a{color:var(--muted)} .nav-links a:hover{color:var(--fg)}
+  .btn{display:inline-block;padding:.62rem 1.25rem;border-radius:999px;font-weight:650;
+    border:1px solid var(--line);color:var(--fg);background:var(--panel)}
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#2f6bf0);border:none;color:#fff}
+  .btn.small{padding:.42rem 1rem;font-size:.9rem}
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:5.5rem 0 4rem;
+    background:
+      radial-gradient(700px 380px at 15% -5%,rgba(79,140,255,.20),transparent 60%),
+      radial-gradient(700px 380px at 90% 0%,rgba(34,199,169,.14),transparent 60%),
+      var(--bg)}
+  .eyebrow{display:inline-flex;gap:.5rem;align-items:center;padding:.3rem .85rem;
+    border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.85rem;background:var(--panel)}
+  .eyebrow b{color:var(--accent2)}
+  h1{font-size:clamp(2.6rem,6vw,4.3rem);line-height:1.05;letter-spacing:-.03em;margin:1.4rem 0 1.1rem;max-width:14ch}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:1.22rem;color:var(--muted);max-width:62ch;margin:0 0 2rem}
+  .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+  .install{display:flex;align-items:center;gap:.7rem;background:var(--panel);
+    border:1px solid var(--line);border-radius:12px;padding:.62rem 1rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.95rem}
+  .install button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.85rem}
+  .install button:hover{color:var(--fg)}
+  .badges{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2rem}
+  .badges img{height:22px}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:3.2rem 0 0}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem}
+  .stat .n{font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+  .stat .d{color:var(--muted);font-size:.92rem;margin-top:.2rem}
+  /* sections */
+  section{padding:4.2rem 0}
+  section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(1.7rem,3.4vw,2.3rem);letter-spacing:-.02em;margin:0 0 .7rem}
+  .sub{color:var(--muted);max-width:68ch;margin:0 0 2.4rem;font-size:1.05rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+  .card h3{margin:.8rem 0 .45rem;font-size:1.12rem}
+  .card p{color:var(--muted);margin:0;font-size:.97rem}
+  .icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+    background:rgba(79,140,255,.13);color:var(--accent);font-size:1.25rem;font-weight:800}
+  .icon.teal{background:rgba(34,199,169,.13);color:var(--accent2)}
+  .icon.amber{background:rgba(245,181,68,.13);color:var(--amber)}
+  .icon.rose{background:rgba(242,109,141,.13);color:var(--rose)}
+  /* code */
+  .code{background:#0c1119;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .code-head{display:flex;gap:.45rem;align-items:center;padding:.7rem 1rem;border-bottom:1px solid var(--line);color:var(--muted);font-size:.85rem}
+  .dot{width:11px;height:11px;border-radius:50%}
+  pre{margin:0;padding:1.2rem 1.3rem;overflow-x:auto;font-size:.9rem;line-height:1.6}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .k{color:#c792ea}.s{color:#9ece8a}.f{color:#82aaff}.n{color:#f5b544}.c{color:#5b6b82;font-style:italic}.t{color:#22c7a9}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+  @media(max-width:860px){.two{grid-template-columns:1fr}.nav-links a:not(.btn){display:none}}
+  /* demo */
+  .demo{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:1.6rem}
+  .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem;margin-bottom:1.6rem}
+  .slider label{display:flex;justify-content:space-between;font-size:.92rem;color:var(--muted);margin-bottom:.35rem}
+  .slider label b{color:var(--fg);font-family:ui-monospace,monospace}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:.94rem}
+  th{color:var(--muted);text-align:left;font-weight:600;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+  td{padding:.6rem;border-bottom:1px solid rgba(34,48,74,.55);vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  .rank{font-weight:800;color:var(--accent2);width:2.2rem}
+  .bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#0c1119;min-width:130px}
+  .bar i{display:block;height:100%}
+  .score{font-family:ui-monospace,monospace;font-weight:700}
+  .excluded{color:var(--rose);font-size:.88rem}
+  .legend{display:flex;gap:1.2rem;flex-wrap:wrap;color:var(--muted);font-size:.86rem;margin-top:1rem}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:.4rem}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;counter-reset:step}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+  .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;
+    width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;font-weight:800;margin-bottom:.9rem}
+  .step h3{margin:0 0 .4rem;font-size:1.05rem}.step p{color:var(--muted);margin:0;font-size:.95rem}
+  .not{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .not div{border:1px dashed var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;color:var(--muted)}
+  .not b{color:var(--fg)}
+  footer{border-top:1px solid var(--line);padding:2.6rem 0;color:var(--muted);font-size:.93rem}
+  .foot{display:flex;gap:2rem;flex-wrap:wrap;justify-content:space-between}
+  .foot a{color:var(--muted)} .foot a:hover{color:var(--fg)}
 </style>
 </head>
 <body>
-<main>
-  <h1>douil</h1>
-  <p class="tagline">Do ranking well.</p>
-  <p>douil is a deterministic, stateless prioritization and re-ranking
-  engine in Rust. It receives candidate items from any existing source,
-  applies dynamic rules to them in memory, returns the best of them
-  ranked with evidence explaining why, and retains nothing.</p>
-  <p>douil is what you use when you must explain why this came first —
-  to a customer, to an auditor, or to yourself a month later.</p>
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#">douil<span>.</span></a>
+  <div class="nav-links">
+    <a href="#why">Why douil</a><a href="#demo">Live demo</a>
+    <a href="#how">How it works</a><a href="https://docs.rs/douil">Docs</a>
+    <a class="btn small" href="https://github.com/taqiyeddin-dev/douil">GitHub</a>
+    <a class="btn primary small" href="https://crates.io/crates/douil">Get douil</a>
+  </div>
+</div></nav>
 
-  <div class="links">
-    <a class="primary" href="https://crates.io/crates/douil">crates.io</a>
-    <a href="https://docs.rs/douil">Documentation</a>
-    <a href="https://github.com/taqiyeddin-dev/douil">GitHub</a>
+<header class="hero"><div class="wrap">
+  <span class="eyebrow"><b>v0.1.0</b> open core · now on crates.io</span>
+  <h1>Ranking you can <span class="grad">prove.</span></h1>
+  <p class="lede">douil is a deterministic, stateless prioritization and
+  re-ranking engine in Rust. It takes candidate items from any existing
+  source, applies dynamic rules in memory, returns the best of them —
+  with evidence explaining exactly why — and retains nothing.</p>
+  <div class="hero-cta">
+    <span class="install">$ cargo add douil
+      <button onclick="navigator.clipboard&&navigator.clipboard.writeText('cargo add douil');this.textContent='copied'">copy</button>
+    </span>
+    <a class="btn" href="#demo">Try the live demo</a>
+    <a class="btn" href="https://docs.rs/douil">Read the docs</a>
+  </div>
+  <div class="badges">
+    <a href="https://github.com/taqiyeddin-dev/douil/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/taqiyeddin-dev/douil/actions/workflows/ci.yml/badge.svg"></a>
+    <a href="https://crates.io/crates/douil"><img alt="crates.io" src="https://img.shields.io/crates/v/douil.svg"></a>
+    <a href="https://docs.rs/douil"><img alt="docs.rs" src="https://docs.rs/douil/badge.svg"></a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">Bitwise</div><div class="d">identical results on Linux, Windows and macOS — pinned by conformance vectors in CI</div></div>
+    <div class="stat"><div class="n">1M</div><div class="d">candidates per request by design, streamed in columnar chunks, only top-K retained</div></div>
+    <div class="stat"><div class="n">0</div><div class="d">infrastructure: no storage, no index, no state between requests</div></div>
+    <div class="stat"><div class="n">Every score</div><div class="d">explained per rule, contributions summing to the score bitwise</div></div>
+  </div>
+</div></header>
+
+<section id="why"><div class="wrap">
+  <h2>Why douil</h2>
+  <p class="sub">Hand-written ranking code is free — and unexplainable,
+  redeployed for every rule change, and different on every platform.
+  Search engines rank only what they store. douil owns the narrow job
+  in between: deterministic ranking that proves why it ranked as it did.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">≡</div><h3>Rules are data</h3>
+      <p>Filters plus named weighted terms as a versioned AST, with typed
+      request parameters. Change ranking per user or per request without
+      redeploying code. Rules serialize to canonical JSON.</p></div>
+    <div class="card"><div class="icon teal">✓</div><h3>Explanation as contract</h3>
+      <p>Per-term contributions sum to each score bitwise. Excluded items
+      carry the first failing filter as their rejection reason. Auditable
+      a month later, not just plausible today.</p></div>
+    <div class="card"><div class="icon amber">=</div><h3>Cross-platform determinism</h3>
+      <p>Own deterministic math by default; same inputs give
+      bitwise-identical output everywhere. <code>fast_math</code> is an
+      explicit opt-in, recorded in the output.</p></div>
+    <div class="card"><div class="icon rose">⚡</div><h3>Vectorized execution</h3>
+      <p>Rules compile once into an immutable plan, then run vectorized
+      over columnar chunks with fused common shapes and a bounded top-K
+      heap. All validation errors surface at compile time.</p></div>
+    <div class="card"><div class="icon">◇</div><h3>Honest data model</h3>
+      <p>Typed schema fields — Float, Int, Bool, Category, Timestamp —
+      each with a missing-value policy. NaN and infinities are sanitized
+      and counted, never silently ranked.</p></div>
+    <div class="card"><div class="icon teal">∅</div><h3>Stateless by design</h3>
+      <p>No storage, no indexing, no fetching, no ML models. Similarity
+      arrives as a number; candidates arrive from your system; douil
+      ranks and forgets.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="demo"><div class="wrap">
+  <h2>See explanation work</h2>
+  <p class="sub">Move the weights. The ranking, every score, and each
+  term's contribution update instantly — the same contract the Rust
+  core guarantees bitwise. One candidate is excluded by a hard filter,
+  with its reason.</p>
+  <div class="demo">
+    <div class="sliders">
+      <div class="slider"><label>similarity weight <b id="w-sim-v">0.50</b></label>
+        <input type="range" id="w-sim" min="0" max="1" step="0.05" value="0.5"></div>
+      <div class="slider"><label>recency weight <b id="w-rec-v">0.30</b></label>
+        <input type="range" id="w-rec" min="0" max="1" step="0.05" value="0.3"></div>
+      <div class="slider"><label>category match weight <b id="w-cat-v">0.20</b></label>
+        <input type="range" id="w-cat" min="0" max="1" step="0.05" value="0.2"></div>
+    </div>
+    <table><thead><tr><th>#</th><th>Candidate</th><th>Contributions</th><th>Score</th></tr></thead>
+    <tbody id="rows"></tbody></table>
+    <div class="legend">
+      <span><i style="background:#4f8cff"></i>similarity</span>
+      <span><i style="background:#22c7a9"></i>recency</span>
+      <span><i style="background:#f5b544"></i>category match</span>
+      <span>filter: stock &gt; 0</span>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Four steps, one contract — in-process today, the same
+  serializable rules over the wire tomorrow.</p>
+  <div class="steps">
+    <div class="step"><h3>Declare a schema</h3><p>Typed fields with
+      missing-value policies, versioned by a fingerprint carried in
+      every output.</p></div>
+    <div class="step"><h3>Declare rules</h3><p>Filters, weighted terms,
+      conditional boosts, declared-reference normalization — bounded in
+      size and cost before they ever run.</p></div>
+    <div class="step"><h3>Compile a plan</h3><p>Validation, type checking
+      and lowering happen once. A plan is immutable and reusable across
+      requests.</p></div>
+    <div class="step"><h3>Rank &amp; explain</h3><p>Stream columnar
+      chunks, keep top-K, and optionally explain every score and
+      rejection.</p></div>
   </div>
 
-  <pre><code>cargo add douil</code></pre>
+  <div class="two" style="margin-top:3.4rem">
+    <div>
+      <h2 style="font-size:1.6rem">Five minutes to first ranking</h2>
+      <p class="sub" style="margin-bottom:1.2rem">The full example from
+      the crate documentation — schema, rules, plan, ranked output with
+      explanation and a rejection reason.</p>
+      <a class="btn primary" href="https://docs.rs/douil">Explore the API</a>
+    </div>
+    <div class="code">
+      <div class="code-head"><span class="dot" style="background:#f26d8d"></span>
+      <span class="dot" style="background:#f5b544"></span>
+      <span class="dot" style="background:#22c7a9"></span>&nbsp;main.rs</div>
+<pre><code><span class="k">use</span> douil::ast::*;
+<span class="k">use</span> douil::{Chunk, Column, Context, ParamValues,
+            Plan, RankOptions, Schema};
 
-  <h2>How it works</h2>
-  <ul>
-    <li><strong>Schema:</strong> typed fields (Float, Int, Bool, Category
-    dictionary-coded, Timestamp), each with a missing-value policy.</li>
-    <li><strong>Rules as data:</strong> a versioned AST of filters plus
-    named weighted terms, with typed request parameters. Rules can change
-    per user or per request without redeploying code, and serialize to
-    canonical JSON.</li>
-    <li><strong>Compile once:</strong> schema and rules compile into an
-    immutable plan; every validation error surfaces there, never
-    mid-request.</li>
-    <li><strong>Rank streaming:</strong> columnar candidate chunks,
-    vectorized execution, only the top-K retained.</li>
-    <li><strong>Deterministic:</strong> same schema, rules, parameters,
-    and candidate sequence give bitwise-identical results on every
-    platform, verified by pinned conformance vectors in CI on Linux,
-    Windows, and macOS.</li>
-    <li><strong>Explain:</strong> per-term contributions that sum to each
-    score bitwise, plus capped rejection reasons naming the first
-    failing filter.</li>
-  </ul>
+<span class="k">let</span> schema = Schema::<span class="f">builder</span>()
+    .<span class="f">float</span>(<span class="s">"similarity"</span>).<span class="f">int</span>(<span class="s">"stock"</span>).<span class="f">build</span>()?;
+<span class="k">let</span> rules = RuleSet::<span class="f">builder</span>(<span class="s">"demo"</span>, <span class="s">"1"</span>)
+    .<span class="f">filter</span>(<span class="s">"in-stock"</span>, <span class="f">gt</span>(<span class="f">field</span>(<span class="s">"stock"</span>), <span class="f">constant</span>(<span class="n">0.0</span>)))
+    .<span class="f">term</span>(<span class="s">"similarity"</span>, <span class="n">1.0</span>, <span class="f">field</span>(<span class="s">"similarity"</span>))
+    .<span class="f">build</span>()?;
+<span class="k">let</span> plan = Plan::<span class="f">compile</span>(&amp;schema, &amp;rules)?;
+<span class="k">let mut</span> ctx = Context::<span class="f">new</span>(&amp;plan);
+<span class="c">// stream chunks, keep top-K, explain every score</span>
+<span class="k">let</span> out = ctx.<span class="f">rank</span>([chunk], &amp;ParamValues::<span class="f">new</span>(),
+    RankOptions { k: <span class="n">2</span>, explain: <span class="k">true</span>, rejection_cap: <span class="n">10</span> })?;</code></pre>
+    </div>
+  </div>
+</div></section>
 
-  <h2>Example</h2>
-  <pre><code>use douil::ast::*;
-use douil::{Chunk, Column, Context, ParamValues, Plan, RankOptions, Schema};
-
-let schema = Schema::builder()
-    .float("similarity")
-    .int("stock")
-    .build()?;
-let rules = RuleSet::builder("demo", "1")
-    .filter("in-stock", gt(field("stock"), constant(0.0)))
-    .term("similarity", 1.0, field("similarity"))
-    .build()?;
-let plan = Plan::compile(&amp;schema, &amp;rules)?;
-let mut ctx = Context::new(&amp;plan);
-
-let ids = [1u64, 2, 3];
-let similarity = [0.9f64, 0.5, 0.99];
-let stock = [5i64, 5, 0];
-let chunk = Chunk::new(
-    &amp;ids,
-    vec![Column::float64(&amp;similarity), Column::int(&amp;stock)],
-);
-let out = ctx.rank(
-    [chunk],
-    &amp;ParamValues::new(),
-    RankOptions { k: 2, explain: true, rejection_cap: 10 },
-)?;
-assert_eq!(out.items[0].id, 1);
-assert_eq!(out.rejections[0].id, 3);</code></pre>
-
+<section class="alt"><div class="wrap">
   <h2>What douil is not</h2>
-  <p>Not a storage system, not a database, not an indexing engine, and
-  not a replacement for search. It re-ranks a ready-made candidate set;
-  it does not fetch one. Similarity scores, embeddings, and ML models
-  live elsewhere and arrive as numbers.</p>
-  <p class="muted">v0.1.0 is the open core. Not included yet: DSL text
-  parser, Python SDK, HTTP/gRPC service, parallelism, f32 scoring, and
-  rule simulation/diff. Benchmarks in the repository state their full
-  conditions and are labelled internal evidence, not marketing claims.</p>
+  <p class="sub">Scope stated plainly, so the claims above can be trusted.</p>
+  <div class="not">
+    <div><b>Not a search engine.</b> It re-ranks a ready-made candidate
+      set; fetching candidates stays your system's job.</div>
+    <div><b>Not an ML reranker.</b> Embeddings and models live elsewhere;
+      similarity arrives as a number.</div>
+    <div><b>Not finished.</b> v0.1.0 is the open core: no DSL parser,
+      Python SDK, HTTP/gRPC service, parallelism or rule simulation yet.</div>
+    <div><b>Not benchmarked for marketing.</b> Repository numbers state
+      full conditions and are labelled internal evidence.</div>
+  </div>
+</div></section>
 
-  <footer>
-    douil is open source under MIT OR Apache-2.0.
-    Copyright © 2026 Taqiyeddin Maatlia.
-  </footer>
-</main>
+<footer><div class="wrap foot">
+  <div><span class="logo">douil<span style="color:var(--accent2)">.</span></span><br>
+  Do ranking well.<br>MIT OR Apache-2.0 · © 2026 Taqiyeddin Maatlia</div>
+  <div>
+    <a href="https://crates.io/crates/douil">crates.io</a> ·
+    <a href="https://docs.rs/douil">docs.rs</a> ·
+    <a href="https://github.com/taqiyeddin-dev/douil">GitHub</a> ·
+    <a href="https://github.com/taqiyeddin-dev/douil/blob/main/CHANGELOG.md">Changelog</a>
+  </div>
+</div></footer>
+
+<script>
+const items=[
+ {name:"Alpha",  sim:.92, rec:.80, cat:1, stock:5},
+ {name:"Beta",   sim:.74, rec:.95, cat:0, stock:3},
+ {name:"Gamma",  sim:.88, rec:.40, cat:1, stock:8},
+ {name:"Delta",  sim:.61, rec:.99, cat:1, stock:2},
+ {name:"Epsilon",sim:.97, rec:.65, cat:0, stock:0},
+];
+const $=id=>document.getElementById(id);
+function render(){
+  const ws=+$("w-sim").value, wr=+$("w-rec").value, wc=+$("w-cat").value;
+  $("w-sim-v").textContent=ws.toFixed(2);
+  $("w-rec-v").textContent=wr.toFixed(2);
+  $("w-cat-v").textContent=wc.toFixed(2);
+  const scored=items.map(it=>{
+    const parts=[ws*it.sim, wr*it.rec, wc*it.cat];
+    return {...it, parts, score:parts[0]+parts[1]+parts[2], ok:it.stock>0};
+  });
+  const ranked=scored.filter(i=>i.ok).sort((a,b)=>b.score-a.score);
+  const excluded=scored.filter(i=>!i.ok);
+  const max=Math.max(...ranked.map(i=>i.score),0.0001);
+  let html=ranked.map((it,i)=>{
+    const w=it.parts.map(p=>(p/max*100).toFixed(1));
+    return `<tr><td class="rank">${i+1}</td><td><b>${it.name}</b></td>
+      <td><div class="bar"><i style="width:${w[0]}%;background:#4f8cff"></i><i style="width:${w[1]}%;background:#22c7a9"></i><i style="width:${w[2]}%;background:#f5b544"></i></div></td>
+      <td class="score">${it.score.toFixed(3)}</td></tr>`;
+  }).join("");
+  html+=excluded.map(it=>`<tr><td class="rank">—</td><td><b>${it.name}</b></td>
+    <td class="excluded">excluded · filter “in-stock” failed (stock = 0)</td>
+    <td class="score">—</td></tr>`).join("");
+  $("rows").innerHTML=html;
+}
+["w-sim","w-rec","w-cat"].forEach(id=>$(id).addEventListener("input",render));
+render();
+</script>
 </body>
 </html>
