@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>douil — do ranking well</title>
+<meta name="description" content="Deterministic, stateless prioritization and re-ranking in Rust, with explainable dynamic rules.">
+<style>
+  :root { color-scheme: light dark; --fg:#1a1a1a; --bg:#ffffff; --muted:#5a5a5a; --accent:#0b5fff; --code:#f4f4f5; --border:#e2e2e6; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#ececec; --bg:#111113; --muted:#a1a1aa; --accent:#6ea8ff; --code:#1c1c1f; --border:#2c2c30; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); line-height:1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { font-size: 3rem; margin: 0; letter-spacing: -0.02em; }
+  .tagline { font-size: 1.35rem; color: var(--muted); margin: 0.25rem 0 1.5rem; }
+  .links { display:flex; flex-wrap:wrap; gap:0.6rem; margin:1.5rem 0 2rem; }
+  .links a { padding:0.5rem 1rem; border:1px solid var(--border); border-radius:999px; color:var(--fg); text-decoration:none; font-weight:600; }
+  .links a.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  pre { background:var(--code); border:1px solid var(--border); border-radius:10px; padding:1rem; overflow-x:auto; font-size:0.88rem; line-height:1.5; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  h2 { margin-top:2.5rem; font-size:1.3rem; }
+  ul { padding-left:1.2rem; }
+  .muted { color:var(--muted); }
+  footer { margin-top:3.5rem; padding-top:1.25rem; border-top:1px solid var(--border); color:var(--muted); font-size:0.92rem; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>douil</h1>
+  <p class="tagline">Do ranking well.</p>
+  <p>douil is a deterministic, stateless prioritization and re-ranking
+  engine in Rust. It receives candidate items from any existing source,
+  applies dynamic rules to them in memory, returns the best of them
+  ranked with evidence explaining why, and retains nothing.</p>
+  <p>douil is what you use when you must explain why this came first —
+  to a customer, to an auditor, or to yourself a month later.</p>
+
+  <div class="links">
+    <a class="primary" href="https://crates.io/crates/douil">crates.io</a>
+    <a href="https://docs.rs/douil">Documentation</a>
+    <a href="https://github.com/taqiyeddin-dev/douil">GitHub</a>
+  </div>
+
+  <pre><code>cargo add douil</code></pre>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Schema:</strong> typed fields (Float, Int, Bool, Category
+    dictionary-coded, Timestamp), each with a missing-value policy.</li>
+    <li><strong>Rules as data:</strong> a versioned AST of filters plus
+    named weighted terms, with typed request parameters. Rules can change
+    per user or per request without redeploying code, and serialize to
+    canonical JSON.</li>
+    <li><strong>Compile once:</strong> schema and rules compile into an
+    immutable plan; every validation error surfaces there, never
+    mid-request.</li>
+    <li><strong>Rank streaming:</strong> columnar candidate chunks,
+    vectorized execution, only the top-K retained.</li>
+    <li><strong>Deterministic:</strong> same schema, rules, parameters,
+    and candidate sequence give bitwise-identical results on every
+    platform, verified by pinned conformance vectors in CI on Linux,
+    Windows, and macOS.</li>
+    <li><strong>Explain:</strong> per-term contributions that sum to each
+    score bitwise, plus capped rejection reasons naming the first
+    failing filter.</li>
+  </ul>
+
+  <h2>Example</h2>
+  <pre><code>use douil::ast::*;
+use douil::{Chunk, Column, Context, ParamValues, Plan, RankOptions, Schema};
+
+let schema = Schema::builder()
+    .float("similarity")
+    .int("stock")
+    .build()?;
+let rules = RuleSet::builder("demo", "1")
+    .filter("in-stock", gt(field("stock"), constant(0.0)))
+    .term("similarity", 1.0, field("similarity"))
+    .build()?;
+let plan = Plan::compile(&amp;schema, &amp;rules)?;
+let mut ctx = Context::new(&amp;plan);
+
+let ids = [1u64, 2, 3];
+let similarity = [0.9f64, 0.5, 0.99];
+let stock = [5i64, 5, 0];
+let chunk = Chunk::new(
+    &amp;ids,
+    vec![Column::float64(&amp;similarity), Column::int(&amp;stock)],
+);
+let out = ctx.rank(
+    [chunk],
+    &amp;ParamValues::new(),
+    RankOptions { k: 2, explain: true, rejection_cap: 10 },
+)?;
+assert_eq!(out.items[0].id, 1);
+assert_eq!(out.rejections[0].id, 3);</code></pre>
+
+  <h2>What douil is not</h2>
+  <p>Not a storage system, not a database, not an indexing engine, and
+  not a replacement for search. It re-ranks a ready-made candidate set;
+  it does not fetch one. Similarity scores, embeddings, and ML models
+  live elsewhere and arrive as numbers.</p>
+  <p class="muted">v0.1.0 is the open core. Not included yet: DSL text
+  parser, Python SDK, HTTP/gRPC service, parallelism, f32 scoring, and
+  rule simulation/diff. Benchmarks in the repository state their full
+  conditions and are labelled internal evidence, not marketing claims.</p>
+
+  <footer>
+    douil is open source under MIT OR Apache-2.0.
+    Copyright © 2026 Taqiyeddin Maatlia.
+  </footer>
+</main>
+</body>
+</html>
