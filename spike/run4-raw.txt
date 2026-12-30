@@ -1,0 +1,115 @@
+# douil spike raw output
+K=20 chunk=8192 fields=6
+exp2_fast max_rel_err_vs_libm=3.149e-11 over x in [-10, 2]
+approx-check n=10000 variant=handwritten-topk-fastexp same_topk_ids=true max_score_diff=2.687e-14
+approx-check n=10000 variant=douil-fused-fastexp same_topk_ids=true max_score_diff=2.687e-14
+approx-check n=10000 variant=douil-fused-fastexp-par4 same_topk_ids=true max_score_diff=2.687e-14
+exploratory-check n=10000 scenario=full variant=douil-vec-fused-f32                          topk_id_overlap=20/20 max_score_diff=7.454e-8
+correctness PASS n=10000 scenario=full variants=15 top1_id=2884 top1_score=1.037573
+RESULT n=10000 scenario=full variant=handwritten-sort reps=101 median_ms=0.698 min_ms=0.558 median_ns_per_candidate=69.8
+RESULT n=10000 scenario=full variant=handwritten-topk reps=101 median_ms=0.211 min_ms=0.156 median_ns_per_candidate=21.1
+RESULT n=10000 scenario=full variant=handwritten-topk-fastexp reps=101 median_ms=0.295 min_ms=0.235 median_ns_per_candidate=29.5
+RESULT n=10000 scenario=full variant=douil-ast reps=101 median_ms=0.865 min_ms=0.675 median_ns_per_candidate=86.5
+RESULT n=10000 scenario=full variant=douil-bytecode reps=101 median_ms=0.719 min_ms=0.549 median_ns_per_candidate=71.9
+RESULT n=10000 scenario=full variant=douil-columnar reps=101 median_ms=0.765 min_ms=0.555 median_ns_per_candidate=76.5
+RESULT n=10000 scenario=full variant=douil-vec-columnar reps=101 median_ms=0.262 min_ms=0.199 median_ns_per_candidate=26.2
+RESULT n=10000 scenario=full variant=douil-fused reps=101 median_ms=0.363 min_ms=0.271 median_ns_per_candidate=36.3
+RESULT n=10000 scenario=full variant=douil-fused-fastexp reps=101 median_ms=0.454 min_ms=0.356 median_ns_per_candidate=45.4
+RESULT n=10000 scenario=full variant=douil-fused-fastexp-par4 reps=101 median_ms=0.475 min_ms=0.337 median_ns_per_candidate=47.5
+RESULT n=10000 scenario=full variant=douil-bytecode-par4 reps=101 median_ms=0.510 min_ms=0.326 median_ns_per_candidate=51.0
+RESULT n=10000 scenario=full variant=douil-vec-fused reps=101 median_ms=0.341 min_ms=0.247 median_ns_per_candidate=34.1
+RESULT n=10000 scenario=full variant=douil-vec-fused-2048 reps=101 median_ms=0.385 min_ms=0.280 median_ns_per_candidate=38.5
+RESULT n=10000 scenario=full variant=douil-vec-fused-f32 reps=101 median_ms=0.242 min_ms=0.176 median_ns_per_candidate=24.2
+RESULT n=10000 scenario=full variant=douil-vec-fused-par4 reps=101 median_ms=0.499 min_ms=0.348 median_ns_per_candidate=49.9
+exploratory-check n=10000 scenario=simple variant=douil-vec-fused-f32                          topk_id_overlap=20/20 max_score_diff=8.225e-8
+correctness PASS n=10000 scenario=simple variants=15 top1_id=3634 top1_score=0.971951
+RESULT n=10000 scenario=simple variant=handwritten-sort reps=101 median_ms=0.583 min_ms=0.477 median_ns_per_candidate=58.3
+RESULT n=10000 scenario=simple variant=handwritten-topk reps=101 median_ms=0.095 min_ms=0.067 median_ns_per_candidate=9.5
+RESULT n=10000 scenario=simple variant=handwritten-topk-fastexp reps=101 median_ms=0.091 min_ms=0.072 median_ns_per_candidate=9.1
+RESULT n=10000 scenario=simple variant=douil-ast reps=101 median_ms=0.508 min_ms=0.398 median_ns_per_candidate=50.8
+RESULT n=10000 scenario=simple variant=douil-bytecode reps=101 median_ms=0.380 min_ms=0.300 median_ns_per_candidate=38.0
+RESULT n=10000 scenario=simple variant=douil-columnar reps=101 median_ms=0.407 min_ms=0.323 median_ns_per_candidate=40.7
+RESULT n=10000 scenario=simple variant=douil-vec-columnar reps=101 median_ms=0.147 min_ms=0.114 median_ns_per_candidate=14.7
+RESULT n=10000 scenario=simple variant=douil-fused reps=101 median_ms=0.234 min_ms=0.179 median_ns_per_candidate=23.4
+RESULT n=10000 scenario=simple variant=douil-fused-fastexp reps=101 median_ms=0.227 min_ms=0.179 median_ns_per_candidate=22.7
+RESULT n=10000 scenario=simple variant=douil-fused-fastexp-par4 reps=101 median_ms=0.346 min_ms=0.254 median_ns_per_candidate=34.6
+RESULT n=10000 scenario=simple variant=douil-bytecode-par4 reps=101 median_ms=0.425 min_ms=0.323 median_ns_per_candidate=42.5
+RESULT n=10000 scenario=simple variant=douil-vec-fused reps=101 median_ms=0.185 min_ms=0.137 median_ns_per_candidate=18.5
+RESULT n=10000 scenario=simple variant=douil-vec-fused-2048 reps=101 median_ms=0.175 min_ms=0.136 median_ns_per_candidate=17.5
+RESULT n=10000 scenario=simple variant=douil-vec-fused-f32 reps=101 median_ms=0.133 min_ms=0.104 median_ns_per_candidate=13.3
+RESULT n=10000 scenario=simple variant=douil-vec-fused-par4 reps=101 median_ms=0.431 min_ms=0.290 median_ns_per_candidate=43.1
+approx-check n=100000 variant=handwritten-topk-fastexp same_topk_ids=true max_score_diff=9.326e-15
+approx-check n=100000 variant=douil-fused-fastexp same_topk_ids=true max_score_diff=9.326e-15
+approx-check n=100000 variant=douil-fused-fastexp-par4 same_topk_ids=true max_score_diff=9.326e-15
+exploratory-check n=100000 scenario=full variant=douil-vec-fused-f32                          topk_id_overlap=20/20 max_score_diff=1.004e-7
+correctness PASS n=100000 scenario=full variants=15 top1_id=69829 top1_score=1.082306
+RESULT n=100000 scenario=full variant=handwritten-sort reps=31 median_ms=6.269 min_ms=5.762 median_ns_per_candidate=62.7
+RESULT n=100000 scenario=full variant=handwritten-topk reps=31 median_ms=1.749 min_ms=1.493 median_ns_per_candidate=17.5
+RESULT n=100000 scenario=full variant=handwritten-topk-fastexp reps=31 median_ms=2.396 min_ms=2.047 median_ns_per_candidate=24.0
+RESULT n=100000 scenario=full variant=douil-ast reps=31 median_ms=7.434 min_ms=6.986 median_ns_per_candidate=74.3
+RESULT n=100000 scenario=full variant=douil-bytecode reps=31 median_ms=5.346 min_ms=5.031 median_ns_per_candidate=53.5
+RESULT n=100000 scenario=full variant=douil-columnar reps=31 median_ms=5.856 min_ms=5.492 median_ns_per_candidate=58.6
+RESULT n=100000 scenario=full variant=douil-vec-columnar reps=31 median_ms=2.533 min_ms=1.975 median_ns_per_candidate=25.3
+RESULT n=100000 scenario=full variant=douil-fused reps=31 median_ms=2.817 min_ms=2.639 median_ns_per_candidate=28.2
+RESULT n=100000 scenario=full variant=douil-fused-fastexp reps=31 median_ms=3.693 min_ms=3.344 median_ns_per_candidate=36.9
+RESULT n=100000 scenario=full variant=douil-fused-fastexp-par4 reps=31 median_ms=1.832 min_ms=1.235 median_ns_per_candidate=18.3
+RESULT n=100000 scenario=full variant=douil-bytecode-par4 reps=31 median_ms=2.557 min_ms=1.651 median_ns_per_candidate=25.6
+RESULT n=100000 scenario=full variant=douil-vec-fused reps=31 median_ms=3.498 min_ms=3.154 median_ns_per_candidate=35.0
+RESULT n=100000 scenario=full variant=douil-vec-fused-2048 reps=31 median_ms=3.625 min_ms=3.137 median_ns_per_candidate=36.3
+RESULT n=100000 scenario=full variant=douil-vec-fused-f32 reps=31 median_ms=2.239 min_ms=1.926 median_ns_per_candidate=22.4
+RESULT n=100000 scenario=full variant=douil-vec-fused-par4 reps=31 median_ms=1.867 min_ms=1.171 median_ns_per_candidate=18.7
+exploratory-check n=100000 scenario=simple variant=douil-vec-fused-f32                          topk_id_overlap=20/20 max_score_diff=7.272e-8
+correctness PASS n=100000 scenario=simple variants=15 top1_id=82678 top1_score=0.987159
+RESULT n=100000 scenario=simple variant=handwritten-sort reps=31 median_ms=5.528 min_ms=4.773 median_ns_per_candidate=55.3
+RESULT n=100000 scenario=simple variant=handwritten-topk reps=31 median_ms=0.859 min_ms=0.711 median_ns_per_candidate=8.6
+RESULT n=100000 scenario=simple variant=handwritten-topk-fastexp reps=31 median_ms=0.847 min_ms=0.721 median_ns_per_candidate=8.5
+RESULT n=100000 scenario=simple variant=douil-ast reps=31 median_ms=4.207 min_ms=3.868 median_ns_per_candidate=42.1
+RESULT n=100000 scenario=simple variant=douil-bytecode reps=31 median_ms=3.213 min_ms=2.820 median_ns_per_candidate=32.1
+RESULT n=100000 scenario=simple variant=douil-columnar reps=31 median_ms=3.437 min_ms=3.074 median_ns_per_candidate=34.4
+RESULT n=100000 scenario=simple variant=douil-vec-columnar reps=31 median_ms=1.410 min_ms=1.119 median_ns_per_candidate=14.1
+RESULT n=100000 scenario=simple variant=douil-fused reps=31 median_ms=1.953 min_ms=1.723 median_ns_per_candidate=19.5
+RESULT n=100000 scenario=simple variant=douil-fused-fastexp reps=31 median_ms=1.962 min_ms=1.722 median_ns_per_candidate=19.6
+RESULT n=100000 scenario=simple variant=douil-fused-fastexp-par4 reps=31 median_ms=1.256 min_ms=0.779 median_ns_per_candidate=12.6
+RESULT n=100000 scenario=simple variant=douil-bytecode-par4 reps=31 median_ms=2.137 min_ms=1.180 median_ns_per_candidate=21.4
+RESULT n=100000 scenario=simple variant=douil-vec-fused reps=31 median_ms=1.759 min_ms=1.451 median_ns_per_candidate=17.6
+RESULT n=100000 scenario=simple variant=douil-vec-fused-2048 reps=31 median_ms=1.768 min_ms=1.504 median_ns_per_candidate=17.7
+RESULT n=100000 scenario=simple variant=douil-vec-fused-f32 reps=31 median_ms=1.271 min_ms=0.994 median_ns_per_candidate=12.7
+RESULT n=100000 scenario=simple variant=douil-vec-fused-par4 reps=31 median_ms=1.236 min_ms=0.775 median_ns_per_candidate=12.4
+approx-check n=1000000 variant=handwritten-topk-fastexp same_topk_ids=true max_score_diff=0.000e0
+approx-check n=1000000 variant=douil-fused-fastexp same_topk_ids=true max_score_diff=0.000e0
+approx-check n=1000000 variant=douil-fused-fastexp-par4 same_topk_ids=true max_score_diff=0.000e0
+exploratory-check n=1000000 scenario=full variant=douil-vec-fused-f32                          topk_id_overlap=20/20 max_score_diff=1.047e-7
+correctness PASS n=1000000 scenario=full variants=15 top1_id=586764 top1_score=1.090888
+RESULT n=1000000 scenario=full variant=handwritten-sort reps=11 median_ms=75.305 min_ms=67.170 median_ns_per_candidate=75.3
+RESULT n=1000000 scenario=full variant=handwritten-topk reps=11 median_ms=17.533 min_ms=17.051 median_ns_per_candidate=17.5
+RESULT n=1000000 scenario=full variant=handwritten-topk-fastexp reps=11 median_ms=23.492 min_ms=21.944 median_ns_per_candidate=23.5
+RESULT n=1000000 scenario=full variant=douil-ast reps=11 median_ms=79.149 min_ms=72.007 median_ns_per_candidate=79.1
+RESULT n=1000000 scenario=full variant=douil-bytecode reps=11 median_ms=59.394 min_ms=53.033 median_ns_per_candidate=59.4
+RESULT n=1000000 scenario=full variant=douil-columnar reps=11 median_ms=64.701 min_ms=56.202 median_ns_per_candidate=64.7
+RESULT n=1000000 scenario=full variant=douil-vec-columnar reps=11 median_ms=27.012 min_ms=23.233 median_ns_per_candidate=27.0
+RESULT n=1000000 scenario=full variant=douil-fused reps=11 median_ms=30.225 min_ms=26.438 median_ns_per_candidate=30.2
+RESULT n=1000000 scenario=full variant=douil-fused-fastexp reps=11 median_ms=37.846 min_ms=34.043 median_ns_per_candidate=37.8
+RESULT n=1000000 scenario=full variant=douil-fused-fastexp-par4 reps=11 median_ms=16.461 min_ms=9.763 median_ns_per_candidate=16.5
+RESULT n=1000000 scenario=full variant=douil-bytecode-par4 reps=11 median_ms=32.492 min_ms=15.584 median_ns_per_candidate=32.5
+RESULT n=1000000 scenario=full variant=douil-vec-fused reps=11 median_ms=42.075 min_ms=36.533 median_ns_per_candidate=42.1
+RESULT n=1000000 scenario=full variant=douil-vec-fused-2048 reps=11 median_ms=38.741 min_ms=36.651 median_ns_per_candidate=38.7
+RESULT n=1000000 scenario=full variant=douil-vec-fused-f32 reps=11 median_ms=24.872 min_ms=22.997 median_ns_per_candidate=24.9
+RESULT n=1000000 scenario=full variant=douil-vec-fused-par4 reps=11 median_ms=12.224 min_ms=9.674 median_ns_per_candidate=12.2
+exploratory-check n=1000000 scenario=simple variant=douil-vec-fused-f32                          topk_id_overlap=20/20 max_score_diff=7.749e-8
+correctness PASS n=1000000 scenario=simple variants=15 top1_id=431307 top1_score=0.992681
+RESULT n=1000000 scenario=simple variant=handwritten-sort reps=11 median_ms=67.405 min_ms=59.569 median_ns_per_candidate=67.4
+RESULT n=1000000 scenario=simple variant=handwritten-topk reps=11 median_ms=8.566 min_ms=7.864 median_ns_per_candidate=8.6
+RESULT n=1000000 scenario=simple variant=handwritten-topk-fastexp reps=11 median_ms=8.979 min_ms=7.993 median_ns_per_candidate=9.0
+RESULT n=1000000 scenario=simple variant=douil-ast reps=11 median_ms=46.631 min_ms=42.408 median_ns_per_candidate=46.6
+RESULT n=1000000 scenario=simple variant=douil-bytecode reps=11 median_ms=34.190 min_ms=29.616 median_ns_per_candidate=34.2
+RESULT n=1000000 scenario=simple variant=douil-columnar reps=11 median_ms=35.798 min_ms=32.196 median_ns_per_candidate=35.8
+RESULT n=1000000 scenario=simple variant=douil-vec-columnar reps=11 median_ms=15.212 min_ms=13.770 median_ns_per_candidate=15.2
+RESULT n=1000000 scenario=simple variant=douil-fused reps=11 median_ms=20.565 min_ms=17.289 median_ns_per_candidate=20.6
+RESULT n=1000000 scenario=simple variant=douil-fused-fastexp reps=11 median_ms=19.590 min_ms=17.815 median_ns_per_candidate=19.6
+RESULT n=1000000 scenario=simple variant=douil-fused-fastexp-par4 reps=11 median_ms=8.150 min_ms=5.381 median_ns_per_candidate=8.2
+RESULT n=1000000 scenario=simple variant=douil-bytecode-par4 reps=11 median_ms=15.932 min_ms=10.624 median_ns_per_candidate=15.9
+RESULT n=1000000 scenario=simple variant=douil-vec-fused reps=11 median_ms=19.363 min_ms=17.915 median_ns_per_candidate=19.4
+RESULT n=1000000 scenario=simple variant=douil-vec-fused-2048 reps=11 median_ms=18.958 min_ms=16.906 median_ns_per_candidate=19.0
+RESULT n=1000000 scenario=simple variant=douil-vec-fused-f32 reps=11 median_ms=14.507 min_ms=13.140 median_ns_per_candidate=14.5
+RESULT n=1000000 scenario=simple variant=douil-vec-fused-par4 reps=11 median_ms=8.336 min_ms=5.368 median_ns_per_candidate=8.3
+# done
