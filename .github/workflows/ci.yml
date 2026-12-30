@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Reusable: publish-crates.yml calls this suite and gates
+  # publishing on all three platforms succeeding.
+  workflow_call:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
