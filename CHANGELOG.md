@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — v0.1 (repository public; crates.io not yet published)
+## v0.1.0 — 2026-12-30
 
 Initial core implementation, built to the approved definition and
 design documents:
@@ -75,6 +75,5 @@ candidates: 63.0 -> 18.3 ms on the shared VM; wide tier
 
 Public GitHub repository with CI on Linux, Windows, and macOS
 (format, clippy with warnings as errors, tests including pinned
-conformance bits, rustdoc). crates.io publishing remains a
-separate, unopened gate; `publish = false` stays in Cargo.toml
-until then.
+conformance bits, rustdoc), repository metadata and private
+vulnerability reporting set, and v0.1.0 published to crates.io.

@@ -6,7 +6,7 @@
   proposed decision in Section 14. The v0.1 core was then implemented
   locally to this design and tested (see PLAN.md, BENCHMARKS.md).
   The repository was opened publicly on GitHub on 2026-12-30;
-  publishing to crates.io remains a separate gate. Conformance
+  v0.1.0 was published to crates.io on 2026-12-30. Conformance
   vectors with pinned score bits run in CI on Linux, Windows, and
   macOS, which is the cross-platform determinism evidence.
 - **Inputs:** `DEFINITION.md` (approved 2026-12-30) and

@@ -16,15 +16,20 @@ models live elsewhere and arrive as numbers.
 
 ## Status
 
-**v0.1, open core; not yet published to crates.io.** The core
-described below is built and tested, with CI on Linux, Windows,
-and macOS. Published benchmark numbers do not exist yet — local
-measurements with full conditions are in `BENCHMARKS.md`, labelled
-as internal evidence from a shared VM.
+**v0.1.0, open core, published on crates.io.** The core described
+below is built and tested, with CI on Linux, Windows, and macOS.
+Published benchmark numbers do not exist yet — local measurements
+with full conditions are in `BENCHMARKS.md`, labelled as internal
+evidence from a shared VM.
+
+```toml
+[dependencies]
+douil = "0.1"
+```
 
 Project documents: `DEFINITION.md` (what douil is and is not),
-`DESIGN.md` (AST and schema semantics, approved), `PLAN.md`
-(v0.1 implementation plan), `spike/SPIKE.md` (performance spike).
+`DESIGN.md` (AST and schema semantics, approved),
+`spike/SPIKE.md` (performance spike).
 
 ## How it works
 
