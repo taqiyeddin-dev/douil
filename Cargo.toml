@@ -1,11 +1,11 @@
 [package]
 name = "douil"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 authors = ["Taqiyeddin Maatlia"]
 description = "Deterministic, stateless prioritization and re-ranking with explainable dynamic rules"
-homepage = "https://taqiyeddin-dev.github.io/douil/"
+homepage = "https://douil.com"
 repository = "https://github.com/taqiyeddin-dev/douil"
 documentation = "https://docs.rs/douil"
 readme = "README.md"

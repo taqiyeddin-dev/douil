@@ -114,9 +114,15 @@ pip install douil
 The Python SDK (`bindings/python/`) wraps the same core with the
 same determinism and explanation contract.
 
-## What v0.1 does not include
+## Rule DSL
 
-DSL text parser, HTTP/gRPC service, parallelism,
+Rules can also be written as text and parsed with
+`RuleSet::from_dsl` (Python: `RuleSet.from_dsl`); see
+`DSL_DESIGN.md`. Canonical JSON remains the contract.
+
+## What v0.2 does not include
+
+HTTP/gRPC service, parallelism,
 f32 scoring mode, rule simulation/diff, connectors, analytics.
 These are deferred by design until core semantics stabilize in
 real use; see `DEFINITION.md` and `DESIGN.md` Section 15.

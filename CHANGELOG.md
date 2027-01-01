@@ -1,13 +1,16 @@
 # Changelog
 
-## Unreleased
+## v0.2.0 — 2027-01-01
 
-- Landing page on GitHub Pages; crate homepage now points there
-  until douil.com DNS is configured.
+- Landing page on GitHub Pages, served at https://douil.com.
 - Python SDK under `bindings/python/` (PyO3/maturin, abi3): same
   schema, rules, determinism and explanation contract; conformance
   vectors verified bitwise from Python. Published to PyPI as
   `douil` 0.1.0 (abi3 wheels + sdist, Trusted Publishing).
+- Human rule DSL (`RuleSet::from_dsl`, Python `RuleSet.from_dsl`)
+  per `DSL_DESIGN.md`: 1:1 compilation to the existing AST,
+  resource limits enforced during parsing, new stable error code
+  `invalid_dsl` with line/column.
 
 ## v0.1.0 — 2026-12-30
 
