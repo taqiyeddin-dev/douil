@@ -4,9 +4,16 @@ Deterministic, stateless prioritization and re-ranking with
 explainable dynamic rules. A thin binding over the Rust core: same
 schema, same rule AST, same determinism and explanation contract.
 
-**Status: not yet published to PyPI.** This package is built from
-source for now. The design is in `PYTHON_SDK_DESIGN.md` at the
-repository root.
+## Install
+
+```bash
+pip install douil
+```
+
+Requires Python 3.11+. Wheels are abi3: one wheel per platform
+(Linux glibc/musl x86_64 and aarch64, macOS arm64 and x86_64,
+Windows x64), plus an sdist. The design is in
+`PYTHON_SDK_DESIGN.md` at the repository root.
 
 ## Install from source
 
