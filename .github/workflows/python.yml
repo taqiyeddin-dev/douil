@@ -1,0 +1,51 @@
+name: Python SDK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bindings/python/**"
+      - "src/**"
+      - "Cargo.toml"
+      - ".github/workflows/python.yml"
+  pull_request:
+    paths:
+      - "bindings/python/**"
+      - "src/**"
+      - "Cargo.toml"
+      - ".github/workflows/python.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: python (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build and install SDK
+        shell: bash
+        working-directory: bindings/python
+        run: |
+          python -m venv .venv
+          if [ -f .venv/bin/activate ]; then . .venv/bin/activate; else . .venv/Scripts/activate; fi
+          pip install --upgrade pip maturin
+          maturin develop --release
+          python -m unittest discover -s tests -v
+          python examples/products.py
