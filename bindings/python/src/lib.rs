@@ -1811,7 +1811,7 @@ impl PyContext {
 // ---------------------------------------------------------------- Module ----
 
 #[pymodule]
-#[pyo3(name = "_douil")]
+#[pyo3(name = "_core")]
 fn douil_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     let py = m.py();
     m.add("DouilError", py.get_type::<DouilError>())?;
