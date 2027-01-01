@@ -14,7 +14,7 @@ use douil::{
 };
 use pyo3::exceptions::{PyException, PyTypeError, PyValueError};
 use pyo3::prelude::*;
-use pyo3::types::{PyDict, PyList, PyTuple, PyType};
+use pyo3::types::{PyDict, PyList, PyString, PyTuple, PyType};
 use std::sync::Arc;
 
 pyo3::create_exception!(douil, DouilError, PyException);
@@ -471,6 +471,30 @@ impl PyRuleSet {
     #[classmethod]
     fn from_json(_cls: &Bound<'_, PyType>, py: Python<'_>, json: &str) -> PyResult<Self> {
         CoreRuleSet::from_json(json)
+            .map(|inner| PyRuleSet { inner })
+            .map_err(|e| core_err(py, e))
+    }
+
+    /// Parse the human DSL into a rule set. Parsing is bounded and
+    /// linear, and holds the GIL. A `str` containing lone surrogates
+    /// raises `DouilError` with code `invalid_dsl`.
+    #[classmethod]
+    fn from_dsl(_cls: &Bound<'_, PyType>, py: Python<'_>, text: &Bound<'_, PyAny>) -> PyResult<Self> {
+        let Ok(text) = text.cast::<PyString>() else {
+            return Err(type_err("from_dsl expects a str".into()));
+        };
+        let text = text.to_str().map_err(|_| {
+            core_err(
+                py,
+                CoreError::InvalidDsl {
+                    line: 1,
+                    column: 1,
+                    offset: 0,
+                    message: "input is not valid Unicode (lone surrogate)".into(),
+                },
+            )
+        })?;
+        CoreRuleSet::from_dsl(text)
             .map(|inner| PyRuleSet { inner })
             .map_err(|e| core_err(py, e))
     }
