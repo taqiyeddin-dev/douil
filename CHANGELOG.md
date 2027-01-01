@@ -6,7 +6,8 @@
   until douil.com DNS is configured.
 - Python SDK under `bindings/python/` (PyO3/maturin, abi3): same
   schema, rules, determinism and explanation contract; conformance
-  vectors verified bitwise from Python. Not yet on PyPI.
+  vectors verified bitwise from Python. Published to PyPI as
+  `douil` 0.1.0 (abi3 wheels + sdist, Trusted Publishing).
 
 ## v0.1.0 — 2026-12-30
 

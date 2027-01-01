@@ -105,9 +105,18 @@ Examples for the three target sectors are in `examples/`:
   depth 16, K ≤ 10,000. Beyond them, douil refuses rather than
   degrading silently.
 
+## Python
+
+```bash
+pip install douil
+```
+
+The Python SDK (`bindings/python/`) wraps the same core with the
+same determinism and explanation contract.
+
 ## What v0.1 does not include
 
-DSL text parser, Python SDK, HTTP/gRPC service, parallelism,
+DSL text parser, HTTP/gRPC service, parallelism,
 f32 scoring mode, rule simulation/diff, connectors, analytics.
 These are deferred by design until core semantics stabilize in
 real use; see `DEFINITION.md` and `DESIGN.md` Section 15.
