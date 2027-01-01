@@ -32,6 +32,6 @@ Documentation = "https://docs.rs/douil"
 
 [tool.maturin]
 python-source = "python"
-module-name = "douil._douil"
+module-name = "douil._core"
 features = ["pyo3/abi3-py311"]
 exclude = ["**/__pycache__/**", "**/*.pyc"]
