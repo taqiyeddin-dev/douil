@@ -8,7 +8,7 @@ description = "Python bindings for douil, deterministic stateless re-ranking wit
 publish = false
 
 [lib]
-name = "_douil"
+name = "_core"
 crate-type = ["cdylib"]
 
 [dependencies]
