@@ -1,0 +1,37 @@
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "douil"
+version = "0.1.0"
+description = "Deterministic, stateless prioritization and re-ranking with explainable dynamic rules"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+authors = [{ name = "Taqiyeddin Maatlia" }]
+keywords = ["ranking", "reranking", "deterministic", "prioritization", "explainable"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://taqiyeddin-dev.github.io/douil/"
+Repository = "https://github.com/taqiyeddin-dev/douil"
+Documentation = "https://docs.rs/douil"
+
+[tool.maturin]
+python-source = "python"
+module-name = "douil._douil"
+features = ["pyo3/abi3-py311"]
+exclude = ["**/__pycache__/**", "**/*.pyc"]
