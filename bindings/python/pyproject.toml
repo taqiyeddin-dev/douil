@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "douil"
-version = "0.1.0"
+version = "0.2.0"
 description = "Deterministic, stateless prioritization and re-ranking with explainable dynamic rules"
 readme = "README.md"
 requires-python = ">=3.11"
