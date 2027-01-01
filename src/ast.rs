@@ -312,6 +312,15 @@ impl RuleSet {
         serde_json::to_string(self).map_err(|e| Error::InvalidJson(e.to_string()))
     }
 
+    /// Parse the human DSL (see `DSL_DESIGN.md` in the repository)
+    /// into this AST, then run the same structural validation as
+    /// [`RuleSet::from_json`]. Parse failures carry code
+    /// `invalid_dsl` with 1-based line/column; structurally invalid
+    /// rule sets fail with `invalid_rules`, exactly as from JSON.
+    pub fn from_dsl(text: &str) -> Result<RuleSet> {
+        crate::dsl::parse(text)
+    }
+
     pub fn from_json(json: &str) -> Result<RuleSet> {
         let rules: RuleSet =
             serde_json::from_str(json).map_err(|e| Error::InvalidJson(e.to_string()))?;

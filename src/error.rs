@@ -26,6 +26,15 @@ pub enum Error {
     InvalidParameters(String),
     /// Rank options out of bounds (for example K).
     InvalidOptions(String),
+    /// DSL text could not be parsed. Line and column are 1-based
+    /// (columns count Unicode scalar values); offset is the byte
+    /// offset of the offending token.
+    InvalidDsl {
+        line: usize,
+        column: usize,
+        offset: usize,
+        message: String,
+    },
 }
 
 impl Error {
@@ -42,11 +51,13 @@ impl Error {
             Error::ChunkMismatch(_) => "chunk_mismatch",
             Error::InvalidParameters(_) => "invalid_parameters",
             Error::InvalidOptions(_) => "invalid_options",
+            Error::InvalidDsl { .. } => "invalid_dsl",
         }
     }
 
     fn message(&self) -> &str {
         match self {
+            Error::InvalidDsl { message, .. } => message,
             Error::InvalidSchema(m)
             | Error::InvalidRules(m)
             | Error::UnknownField(m)
@@ -62,7 +73,15 @@ impl Error {
 
 impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "[{}] {}", self.code(), self.message())
+        match self {
+            Error::InvalidDsl {
+                line,
+                column,
+                message,
+                ..
+            } => write!(f, "[invalid_dsl] line {line}, column {column}: {message}"),
+            _ => write!(f, "[{}] {}", self.code(), self.message()),
+        }
     }
 }
 

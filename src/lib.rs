@@ -52,6 +52,7 @@
 
 pub mod ast;
 mod data;
+mod dsl;
 mod engine;
 mod error;
 mod math;
