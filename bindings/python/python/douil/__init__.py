@@ -9,7 +9,7 @@ Python keywords, so they are exposed as ``and_``, ``or_``, and
 ``not_``. Everything else mirrors the Rust builder names one-to-one.
 """
 
-from ._douil import (
+from ._core import (
     Context,
     DouilError,
     Expr,
