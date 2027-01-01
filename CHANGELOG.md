@@ -4,6 +4,9 @@
 
 - Landing page on GitHub Pages; crate homepage now points there
   until douil.com DNS is configured.
+- Python SDK under `bindings/python/` (PyO3/maturin, abi3): same
+  schema, rules, determinism and explanation contract; conformance
+  vectors verified bitwise from Python. Not yet on PyPI.
 
 ## v0.1.0 — 2026-12-30
 
