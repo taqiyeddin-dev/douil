@@ -45,7 +45,7 @@ jobs:
         run: |
           python -m venv .venv
           if [ -f .venv/bin/activate ]; then . .venv/bin/activate; else . .venv/Scripts/activate; fi
-          pip install --upgrade pip maturin
+          python -m pip install --upgrade pip maturin
           maturin develop --release
           python -m unittest discover -s tests -v
           python examples/products.py
