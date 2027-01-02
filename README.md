@@ -20,15 +20,16 @@ models live elsewhere and arrive as numbers.
 
 ## Status
 
-**v0.1.0, open core, published on crates.io.** The core described
-below is built and tested, with CI on Linux, Windows, and macOS.
+**v0.2.0, open core, published on crates.io and PyPI.** The core
+described below is built and tested, with CI on Linux, Windows,
+and macOS.
 Published benchmark numbers do not exist yet — local measurements
 with full conditions are in `BENCHMARKS.md`, labelled as internal
 evidence from a shared VM.
 
 ```toml
 [dependencies]
-douil = "0.1"
+douil = "0.2"
 ```
 
 Project documents: `DEFINITION.md` (what douil is and is not),
